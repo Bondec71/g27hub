@@ -17,7 +17,7 @@ jobs:
         shell: pwsh
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -47,7 +47,7 @@ jobs:
         run: ./scripts/package-release.ps1 -Version $env:RELEASE_VERSION
 
       - name: Upload workflow artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: G27Hub-v${{ env.RELEASE_VERSION }}-win-x64
           path: |
@@ -57,7 +57,7 @@ jobs:
           retention-days: 30
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: G27 Hub v${{ env.RELEASE_VERSION }}
           generate_release_notes: true

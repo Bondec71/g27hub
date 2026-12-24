@@ -1,0 +1,25 @@
+# Build output
+/target/
+/dist/
+/driver/tools/
+/driver/bin/
+/driver/diag/
+
+# Local runtime / packaging scratch
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.log
+*.stackdump
+*.zip
+
+# Editor / OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+*~
+*.swp

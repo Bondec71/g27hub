@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish Windows x64 release
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Verify tag matches Cargo.toml version
+        run: |
+          $tag = "${{ github.ref_name }}".TrimStart('v')
+          $match = Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1
+          if (-not $match) { throw 'Cannot read version from Cargo.toml' }
+          $version = $match.Matches[0].Groups[1].Value
+          if ($tag -ne $version) { throw "Tag v$tag does not match Cargo.toml version $version" }
+          "RELEASE_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Releasing G27 Hub v$version"
+
+      - name: Unit tests
+        run: cargo test --release --locked
+
+      - name: Build release executable
+        run: cargo build --release --locked
+
+      - name: Package portable archive and checksum
+        run: ./scripts/package-release.ps1 -Version $env:RELEASE_VERSION
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: G27Hub-v${{ env.RELEASE_VERSION }}-win-x64
+          path: |
+            dist/G27Hub-v${{ env.RELEASE_VERSION }}-win-x64.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: G27 Hub v${{ env.RELEASE_VERSION }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/G27Hub-v${{ env.RELEASE_VERSION }}-win-x64.zip
+            dist/SHA256SUMS.txt

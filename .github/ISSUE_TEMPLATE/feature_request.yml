@@ -1,0 +1,54 @@
+name: Предложение функции
+description: Идея по улучшению G27 Hub
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за идею! Опишите задачу, а не только желаемую реализацию.
+        Перед отправкой убедитесь, что предложение не описано в README или уже в open issues.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую проблему это решает?
+      description: Что сейчас неудобно или невозможно сделать?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предлагаемое решение
+      description: Как это могло бы работать в UI/HID/профилях?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы
+      description: Обходные пути или другие варианты.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область
+      options:
+        - Кокпит / телеметрия
+        - Руль и FFB
+        - Тест-стенд
+        - Профили
+        - Диагностика / драйвер
+        - Упаковка / релиз / документация
+        - Другое
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Безопасность
+      options:
+        - label: Предложение не требует прав администратора, ядерного драйвера или отключения HVCI/Secure Boot
+          required: false
+        - label: Идея может быть реализована без сетевых зависимостей UI
+          required: false

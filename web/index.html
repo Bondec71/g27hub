@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>G27 Hub — центр управления Logitech G27</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<div class="ambient ambient-a"></div>
+<div class="ambient ambient-b"></div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 5a19 19 0 1 0 0 38 19 19 0 0 0 0-38Z" stroke="url(#bm)" stroke-width="4"/>
+          <path d="M5.6 21.4A19 19 0 0 1 18 7.4" stroke="#38e0c3" stroke-width="4" stroke-linecap="round"/>
+          <path d="M24 22v-9M15.5 25h17" stroke="#eef2f4" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="5.5" fill="#0d1114" stroke="#ff5a2f" stroke-width="2.4"/>
+          <defs><linearGradient id="bm" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#ff8a2a"/><stop offset="1" stop-color="#ff4b2b"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">G27 <em>HUB</em></div>
+        <div class="brand-tag">RACING CONTROL</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Разделы приложения">
+      <button class="nav-item active" type="button" data-view="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l3.5-4.5"/><circle cx="12" cy="15" r="1.6"/><path d="M7 19h10"/></svg>
+        <span>Кокпит</span>
+      </button>
+      <button class="nav-item" type="button" data-view="wheel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4"/><path d="M12 14.4V20M9.9 11.2L4 9.6M14.1 11.2l5.9-1.6"/></svg>
+        <span>Руль и FFB</span>
+      </button>
+      <button class="nav-item" type="button" data-view="test">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2.2-6 3.4 12 2.4-8 1.6 4H21"/></svg>
+        <span>Тест-стенд</span>
+      </button>
+      <button class="nav-item" type="button" data-view="profiles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 3.5 8 12 12.5 20.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg>
+        <span>Профили</span>
+      </button>
+      <button class="nav-item" type="button" data-view="diag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 4.5 6.5v5.2c0 4.4 3 7.8 7.5 8.8 4.5-1 7.5-4.4 7.5-8.8V6.5L12 3.5Z"/><path d="m8.8 12 2.2 2.2 4.3-4.5"/></svg>
+        <span>Диагностика</span>
+      </button>
+    </nav>
+
+    <div class="side-bottom">
+      <div class="device-card" id="device-card">
+        <div class="device-top">
+          <span class="status-dot" id="side-dot"></span>
+          <span class="device-label">УСТРОЙСТВО</span>
+        </div>
+        <div class="device-name">Logitech G27</div>
+        <div class="device-sub" id="side-status">Поиск руля…</div>
+        <div class="device-meta">
+          <span id="side-pid">PID —</span>
+          <span id="side-ver">FW —</span>
+        </div>
+      </div>
+      <div class="side-foot">
+        <div class="side-version">G27 HUB <span>v1.0.1</span></div>
+        <div class="side-edition">Rust Edition · DirectInput FFB</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <div class="eyebrow" id="page-kicker">ЦЕНТР УПРАВЛЕНИЯ</div>
+        <h1 id="page-title">Кокпит</h1>
+        <p id="page-sub">Живая телеметрия и состояние вашего Logitech G27</p>
+      </div>
+      <div class="pills" aria-live="polite">
+        <span class="pill" id="pill-conn"><i class="dot"></i><span id="pill-conn-text">ПОИСК РУЛЯ</span></span>
+        <span class="pill pill-mode" id="pill-mode"><span id="pill-mode-text">MODE —</span></span>
+        <span class="pill" id="pill-ffb"><span id="pill-ffb-text">FFB —</span></span>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- ============================= КОКПИТ ============================= -->
+      <section class="view active" data-view="overview" aria-label="Кокпит">
+        <div class="hero-grid">
+          <article class="card gauge-card">
+            <div class="card-head">
+              <div>
+                <div class="eyebrow">ТЕЛЕМЕТРИЯ</div>
+                <h2 class="card-title">Положение руля</h2>
+              </div>
+              <span class="live-chip"><i></i>LIVE</span>
+            </div>
+            <div class="gauge-layout">
+              <div class="gauge-wrap">
+                <svg id="gauge-svg" viewBox="0 0 460 460" role="img" aria-label="Угол поворота руля">
+                  <defs>
+                    <linearGradient id="g-progress" x1="60" y1="390" x2="400" y2="390" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#ff4b2b"/><stop offset="0.5" stop-color="#ff8a2a"/><stop offset="1" stop-color="#38e0c3"/>
+                    </linearGradient>
+                    <radialGradient id="g-hub" cx="0.4" cy="0.3" r="0.9">
+                      <stop offset="0" stop-color="#222b33"/><stop offset="1" stop-color="#0c1014"/>
+                    </radialGradient>
+                    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#f4f7f8"/><stop offset="0.55" stop-color="#c7d0d6"/><stop offset="1" stop-color="#8e9aa3"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="gauge-track" d="M 78.68 381.32 A 214 214 0 1 1 381.32 381.32"/>
+                  <path class="gauge-progress" id="gauge-progress" d="M 78.68 381.32 A 214 214 0 1 1 381.32 381.32"/>
+                  <g id="gauge-ticks"></g>
+                  <g id="wheel-rotor">
+                    <circle cx="230" cy="230" r="142" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="40" opacity=".55"/>
+                    <circle cx="230" cy="230" r="142" fill="none" stroke="url(#g-rim)" stroke-width="25"/>
+                    <circle cx="230" cy="230" r="142" fill="none" stroke="#ff5a2f" stroke-width="2.2" opacity=".75"/>
+                    <path d="M230 224V126" stroke="#d9e1e6" stroke-width="19" stroke-linecap="round"/>
+                    <path d="M224 230H124" stroke="#d9e1e6" stroke-width="19" stroke-linecap="round"/>
+                    <path d="M236 230H336" stroke="#d9e1e6" stroke-width="19" stroke-linecap="round"/>
+                    <path d="M230 224V132M224 230H131M236 230H329" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+                    <circle cx="230" cy="230" r="47" fill="url(#g-hub)" stroke="#3d4954" stroke-width="2"/>
+                    <circle cx="230" cy="230" r="33" fill="none" stroke="#ff5a2f" stroke-width="1.6" opacity=".8"/>
+                    <circle cx="230" cy="203" r="2.6" fill="#7f8b95"/><circle cx="207" cy="242" r="2.6" fill="#7f8b95"/><circle cx="253" cy="242" r="2.6" fill="#7f8b95"/>
+                    <text x="230" y="237" text-anchor="middle" fill="#eef2f4" font-size="16" font-weight="700" font-family="Segoe UI, Arial, sans-serif" letter-spacing="1">G27</text>
+                    <rect x="61" y="196" width="12" height="68" rx="5" fill="#2a333c" stroke="#4a5762" stroke-width="1.5"/>
+                    <rect x="387" y="196" width="12" height="68" rx="5" fill="#2a333c" stroke="#4a5762" stroke-width="1.5"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="gauge-side">
+                <div class="eyebrow">ТЕКУЩИЙ УГОЛ</div>
+                <div class="angle-big" id="angle-big">0.0°</div>
+                <div class="angle-limit">в пределах <b id="angle-limit">±450°</b></div>
+                <div class="gauge-meta">
+                  <div><span>Сырой X</span><b id="hero-raw">—</b></div>
+                  <div><span>Диапазон</span><b id="hero-range">900°</b></div>
+                </div>
+                <div class="gauge-legend"><span>← влево</span><i></i><span>вправо →</span></div>
+              </div>
+            </div>
+          </article>
+
+          <div class="stat-grid">
+            <article class="card stat-card" id="stat-mode-card">
+              <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 16h14"/><circle cx="9" cy="8" r="2.2" fill="#11161b"/><circle cx="15" cy="16" r="2.2" fill="#11161b"/></svg></span><span class="stat-label">Режим работы</span></div>
+              <div class="stat-value" id="stat-mode">—</div>
+              <div class="stat-sub" id="stat-mode-sub">Ожидание устройства</div>
+            </article>
+            <article class="card stat-card" id="stat-ffb-card">
+              <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="2.4"/></svg></span><span class="stat-label">FFB-драйвер</span></div>
+              <div class="stat-value" id="stat-ffb">—</div>
+              <div class="stat-sub" id="stat-ffb-sub">DirectInput · OEMForceFeedback</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l3-4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span class="stat-label">Диапазон</span></div>
+              <div class="stat-value" id="stat-range">900°</div>
+              <div class="stat-sub" id="stat-range-sub">Аппаратный ход руля</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V10M10 18V5M16 18v-7M22 18H2"/></svg></span><span class="stat-label">Master Gain</span></div>
+              <div class="stat-value" id="stat-gain">100%</div>
+              <div class="stat-sub" id="stat-gain-sub">Мощность FFB драйвера</div>
+            </article>
+          </div>
+        </div>
+
+        <div class="lower-grid">
+          <article class="card pedals-card">
+            <div class="card-head">
+              <div><div class="eyebrow">ВВОД</div><h2 class="card-title">Педали</h2></div>
+              <span class="card-note">0% — отпущено</span>
+            </div>
+            <div class="pedals">
+              <div class="pedal pedal-gas">
+                <div class="pedal-val" id="gas-val">0%</div>
+                <div class="pedal-track"><div class="pedal-fill" id="gas-fill"></div></div>
+                <div class="pedal-name">Газ</div>
+              </div>
+              <div class="pedal pedal-brake">
+                <div class="pedal-val" id="brake-val">0%</div>
+                <div class="pedal-track"><div class="pedal-fill" id="brake-fill"></div></div>
+                <div class="pedal-name">Тормоз</div>
+              </div>
+              <div class="pedal pedal-clutch">
+                <div class="pedal-val" id="clutch-val">0%</div>
+                <div class="pedal-track"><div class="pedal-fill" id="clutch-fill"></div></div>
+                <div class="pedal-name">Сцепление</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card buttons-card">
+            <div class="card-head">
+              <div><div class="eyebrow">ВВОД</div><h2 class="card-title">Кнопки и D-pad</h2></div>
+              <span class="card-note" id="btn-count">Нажато: 0</span>
+            </div>
+            <div class="buttons-grid" id="buttons-grid" aria-label="Кнопки руля"></div>
+            <div class="hat-row">
+              <span class="hat-label">D-PAD</span>
+              <div class="hat-grid" id="hat-grid" aria-hidden="true">
+                <span></span><span class="hat-cell" data-hat="0">▲</span><span></span>
+                <span class="hat-cell" data-hat="6">◀</span><span class="hat-center"></span><span class="hat-cell" data-hat="2">▶</span>
+                <span></span><span class="hat-cell" data-hat="4">▼</span><span></span>
+              </div>
+              <span class="hat-text" id="hat-text">Центр</span>
+            </div>
+          </article>
+
+          <article class="card quick-card">
+            <div class="card-head">
+              <div><div class="eyebrow">УПРАВЛЕНИЕ</div><h2 class="card-title">Быстрые действия</h2></div>
+            </div>
+            <div class="quick-actions">
+              <button class="btn primary wide" id="quick-native" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h14M13 7l5 5-5 5"/></svg>
+                <span id="quick-native-text">Переключить в Native</span>
+              </button>
+              <button class="btn wide" id="quick-stop" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                СТОП мотора
+              </button>
+            </div>
+            <div class="system-list">
+              <div class="sys-row"><span class="sys-dot" id="sys-ffb-dot"></span><div><b>DirectInput FFB</b><small id="sys-ffb-text">Проверка…</small></div></div>
+              <div class="sys-row"><span class="sys-dot" id="sys-watch-dot"></span><div><b>Автовозврат Native</b><small id="sys-watch-text">Проверка…</small></div></div>
+              <div class="sys-row"><span class="sys-dot" id="sys-hvci-dot"></span><div><b>Изоляция ядра HVCI</b><small id="sys-hvci-text">Проверка…</small></div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================= РУЛЬ И FFB ============================= -->
+      <section class="view" data-view="wheel" aria-label="Руль и FFB">
+        <div class="settings-grid">
+          <article class="card span-2">
+            <div class="card-head">
+              <div><div class="eyebrow">МЕХАНИКА</div><h2 class="card-title">Диапазон поворота</h2></div>
+              <div class="big-value"><span id="range-value">900</span><small>°</small></div>
+            </div>
+            <input class="range" type="range" id="range-slider" min="40" max="900" step="10" value="900" aria-label="Диапазон поворота в градусах">
+            <div class="range-marks"><span>40°</span><span>шаг 10°</span><span>900°</span></div>
+            <div class="preset-row" id="range-presets" aria-label="Быстрый выбор диапазона">
+              <button type="button" class="chip" data-range="180">180°</button>
+              <button type="button" class="chip" data-range="270">270°</button>
+              <button type="button" class="chip" data-range="360">360°</button>
+              <button type="button" class="chip" data-range="540">540°</button>
+              <button type="button" class="chip" data-range="720">720°</button>
+              <button type="button" class="chip" data-range="900">900°</button>
+            </div>
+            <div class="inline-note">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.7-5"/></svg>
+              <span>Меняется сразу, без перезапуска игры. Диапазон задаёт аппаратный упор руля — в игре выставьте такой же Steering Lock.</span>
+            </div>
+          </article>
+
+          <article class="card span-2">
+            <div class="card-head">
+              <div><div class="eyebrow">DIRECTINPUT FFB</div><h2 class="card-title">Обратная связь</h2></div>
+              <span class="badge amber">Применяется после перезапуска игры</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><b>Master Gain</b><small>Общая сила всех эффектов FFB. 100% — полная мощность G27, 70–85% комфортнее для длинных сессий.</small></div>
+              <div class="setting-control">
+                <input class="range small" type="range" id="gain-slider" min="0" max="100" step="1" value="100" aria-label="Master Gain, процентов">
+                <span class="gain-value" id="gain-value">100%</span>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="setting-row inline">
+              <div class="setting-info"><b>Инверсия силы</b><small>Поменять направление силы, если руль тянет к упорам вместо центра. Для обычных игр обычно выключено.</small></div>
+              <label class="switch"><input type="checkbox" id="invert-toggle" aria-label="Инверсия силы"><span class="slider"></span></label>
+            </div>
+            <div class="divider"></div>
+            <div class="setting-row inline">
+              <div class="setting-info"><b>Журнал драйвера</b><small>Подробный режим пишет каждый тик микшера — включайте только для отладки.</small></div>
+              <div class="seg" id="log-seg" role="group" aria-label="Уровень журнала">
+                <button type="button" data-log="0">Выкл</button>
+                <button type="button" data-log="1">События</button>
+                <button type="button" data-log="2">Подробно</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div><div class="eyebrow">ЖЕЛЕЗО</div><h2 class="card-title">Аппаратный автоцентр</h2></div>
+              <div class="big-value small"><span id="autocenter-value">Выкл</span></div>
+            </div>
+            <input class="range" type="range" id="autocenter-slider" min="0" max="100" step="1" value="0" aria-label="Аппаратный автоцентр, процентов">
+            <div class="range-marks"><span>Выкл</span><span>100%</span></div>
+            <p class="card-text">Встроенная в руль пружина, независимая от FFB игры. В большинстве симуляторов её выключают (0%), чтобы она не мешала силам игры. Пригодится для аркадных игр и проверки механики.</p>
+            <div class="inline-note">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.1"/></svg>
+              <span>Перед силовыми тестами пружина временно отключается и возвращается обратно после импульса.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div><div class="eyebrow">ИНДИКАЦИЯ</div><h2 class="card-title">Светодиоды RPM</h2></div>
+              <span class="card-note" id="led-count">0 / 5</span>
+            </div>
+            <div class="led-row" id="led-row" role="group" aria-label="Светодиоды обода">
+              <button type="button" class="led-btn" data-led="0" aria-label="Светодиод 1"><span></span><small>1</small></button>
+              <button type="button" class="led-btn" data-led="1" aria-label="Светодиод 2"><span></span><small>2</small></button>
+              <button type="button" class="led-btn" data-led="2" aria-label="Светодиод 3"><span></span><small>3</small></button>
+              <button type="button" class="led-btn" data-led="3" aria-label="Светодиод 4"><span></span><small>4</small></button>
+              <button type="button" class="led-btn" data-led="4" aria-label="Светодиод 5"><span></span><small>5</small></button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn small" id="leds-off">Все выключить</button>
+              <button type="button" class="btn small" id="leds-on">Все включить</button>
+            </div>
+            <p class="card-text">Пять светодиодов на ободе G27. Нажмите на сегмент, чтобы зажечь или погасить его.</p>
+          </article>
+
+          <article class="card span-2 autowatch-card">
+            <div class="setting-row inline no-border">
+              <div class="setting-info">
+                <b>Автовозврат в Native-режим</b>
+                <small>Руль возвращается в ограниченный режим C294 после переподключения USB или питания. Включённый автовозврат переключит его обратно в Native (C29B) и применит сохранённый диапазон.</small>
+              </div>
+              <label class="switch"><input type="checkbox" id="autowatch-toggle" aria-label="Автовозврат в Native-режим"><span class="slider"></span></label>
+            </div>
+            <div class="inline-note">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.1"/></svg>
+              <span id="watcher-note">Проверка фонового сторожа…</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================= ТЕСТ-СТЕНД ============================= -->
+      <section class="view" data-view="test" aria-label="Тест-стенд">
+        <div class="warn-banner" role="note">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4L12 3.5Z"/><path d="M12 9.5v4.5M12 16.8v.1"/></svg>
+          <div><b>Руль физически вращается.</b> Уберите руки от обода, закрепите базу (струбцины) и убедитесь, что рядом нет предметов. Начинайте с малой силы и короткой длительности.</div>
+        </div>
+
+        <div class="test-grid">
+          <article class="card">
+            <div class="card-head">
+              <div><div class="eyebrow">ИСПЫТАНИЕ МОТОРОВ</div><h2 class="card-title">Силовой импульс</h2></div>
+              <span class="badge" id="test-mode-badge">Native</span>
+            </div>
+            <div class="slider-head"><label for="test-strength">Сила импульса</label><span id="test-strength-value">50%</span></div>
+            <input class="range" type="range" id="test-strength" min="10" max="100" step="5" value="50">
+            <div class="slider-head"><label for="test-duration">Длительность</label><span id="test-duration-value">500 мс</span></div>
+            <input class="range" type="range" id="test-duration" min="200" max="3000" step="100" value="500">
+            <div class="test-buttons">
+              <button type="button" class="btn wide test-btn" id="test-left"><span>←</span> Импульс влево</button>
+              <button type="button" class="btn danger wide test-btn" id="test-stop">СТОП</button>
+              <button type="button" class="btn primary wide test-btn" id="test-right">Импульс вправо <span>→</span></button>
+              <button type="button" class="btn wide test-btn secondary-span" id="test-auto">Авто-тест: влево → вправо</button>
+            </div>
+            <div class="test-status-line"><span class="status-dot" id="test-dot"></span><span id="test-status">Готов к проверке</span></div>
+            <p class="card-text">Приложение удерживает импульс на заданное время и всегда отправляет STOP по завершении. Ручной <b>СТОП</b> прерывает тест немедленно.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div><div class="eyebrow">ОТВЕТ РУЛЯ</div><h2 class="card-title">Отклик и проверки</h2></div>
+              <span class="live-chip"><i></i>LIVE</span>
+            </div>
+            <div class="test-readout">
+              <div><div class="eyebrow">ТЕКУЩИЙ УГОЛ</div><div class="angle-medium" id="test-angle">+0.0°</div></div>
+              <div class="test-live-note" id="test-live-note">Ожидание данных с руля</div>
+            </div>
+            <div class="meter" aria-hidden="true"><div class="meter-fill" id="test-meter-fill"></div><div class="meter-center"></div><div class="meter-dot" id="test-meter-dot"></div></div>
+            <div class="meter-labels"><span>Лево</span><span>Центр</span><span>Право</span></div>
+            <div class="divider"></div>
+            <div class="test-log-head"><span class="eyebrow">ПОСЛЕДНИЕ ПРОВЕРКИ</span><button type="button" class="link-btn" id="test-log-clear">Очистить</button></div>
+            <div class="test-log" id="test-log"><div class="test-log-empty">Пока не было тестов. Запустите импульс — результат появится здесь.</div></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================= ПРОФИЛИ ============================= -->
+      <section class="view" data-view="profiles" aria-label="Профили">
+        <div class="card profiles-head">
+          <div class="profiles-intro">
+            <div class="eyebrow">КОЛЛЕКЦИЯ</div>
+            <h2 class="card-title">Профили настроек</h2>
+            <p class="card-text">Готовые сочетания диапазона, усиления и автоцентра. Применение меняет настройки FFB-драйвера — уже запущенную игру нужно перезапустить.</p>
+          </div>
+          <div class="save-row">
+            <input type="text" id="profile-name" maxlength="40" placeholder="Название своего профиля…" aria-label="Название профиля">
+            <button type="button" class="btn primary" id="save-profile">Сохранить текущие настройки</button>
+          </div>
+        </div>
+        <div class="profile-grid" id="profile-grid"></div>
+      </section>
+
+      <!-- ============================= ДИАГНОСТИКА ============================= -->
+      <section class="view" data-view="diag" aria-label="Диагностика">
+        <div class="card diag-head">
+          <div>
+            <div class="eyebrow">СОСТОЯНИЕ СИСТЕМЫ</div>
+            <h2 class="card-title" id="diag-summary">Проверка…</h2>
+            <p class="card-text" id="diag-summary-text">Проверяем драйвер, руль и системные компоненты.</p>
+          </div>
+          <div class="diag-actions">
+            <button type="button" class="btn small" id="diag-refresh">Проверить снова</button>
+            <button type="button" class="btn small primary" id="diag-repair">Перерегистрировать драйвер</button>
+            <button type="button" class="btn small danger" id="diag-unregister">Снять регистрацию</button>
+            <button type="button" class="btn small" id="diag-open-log">Открыть папку журнала</button>
+            <button type="button" class="btn small" id="diag-copy">Копировать отчёт</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><div class="eyebrow">ПРОВЕРКА КОМПОНЕНТОВ</div><h2 class="card-title">Компоненты и драйвер</h2></div>
+          </div>
+          <div class="diag-list" id="diag-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><div class="eyebrow">ЖУРНАЛ</div><h2 class="card-title">Журнал драйвера FFB</h2></div>
+            <button type="button" class="btn small" id="log-refresh">Обновить</button>
+          </div>
+          <pre class="log-view" id="log-view" tabindex="0">Загрузка журнала…</pre>
+          <p class="card-text log-note">Показаны последние 200 строк файла g27ffb.log. Уровень записи меняется в разделе «Руль и FFB».</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="modal-backdrop hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="modal-icon" id="modal-icon" aria-hidden="true">!</div>
+    <h3 id="modal-title"></h3>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="modal-cancel">Отмена</button>
+      <button type="button" class="btn primary" id="modal-confirm">Подтвердить</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

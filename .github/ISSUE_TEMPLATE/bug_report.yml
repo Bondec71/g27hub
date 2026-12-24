@@ -1,0 +1,74 @@
+name: Сообщение об ошибке
+description: Что-то работает не так, как ожидалось
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт! Пожалуйста, не публикуйте здесь секреты, персональные данные и полные копии реестра.
+        Об уязвимостях сообщайте приватно по [SECURITY.md](../blob/main/SECURITY.md), а не через публичный issue.
+  - type: input
+    id: app-version
+    attributes:
+      label: Версия G27 Hub
+      description: Указана в футере слева или в диагностическом отчёте (например, 1.0.1).
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Версия Windows
+      description: Например, Windows 11 Pro 24H2, сборка 26300, x64.
+    validations:
+      required: true
+  - type: input
+    id: wheel
+    attributes:
+      label: Руль и прошивка
+      description: PID/режим и версия прошивки из G27 Hub (например, Native C29B, прошивка 1239) или `g27ctl.exe status`.
+      placeholder: "G27, C29B, прошивка 1239"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Режим руля
+      options:
+        - Native (C29B)
+        - Совместимость (C294)
+        - Руль не найден / не подключается
+        - Не знаю
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Что произошло
+      description: Опишите проблему и что вы ожидали увидеть.
+      placeholder: "Шаги: 1. ... 2. ... Ожидал(а): ... Фактически: ..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Журналы и диагностика
+      description: |
+        Вкладка «Диагностика» → «Копировать отчёт». При необходимости приложите последние строки
+        `%LOCALAPPDATA%\G27Hub\hub.log` и `%LOCALAPPDATA%\g27tool\g27ffb.log`.
+        Удалите имена пользователей/пути, если не хотите их раскрывать.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Перед отправкой
+      options:
+        - label: Я проверил(а), что таких уже открытых issues нет
+          required: true
+        - label: В отчёте нет токенов, паролей и персональных данных
+          required: true
+        - label: Проблема не относится к приватной уязвимости (для неё — SECURITY.md)
+          required: true

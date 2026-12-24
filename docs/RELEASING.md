@@ -81,7 +81,7 @@ CI (`.github/workflows/ci.yml`) на каждый push/PR проверяет fmt
    ```powershell
    git remote add origin https://github.com/Bondec71/g27hub.git
    git push -u origin main
-   git push origin v1.0.1
+   git push origin v1.0.2
    ```
 
 3. В настройках репозитория:
@@ -89,7 +89,7 @@ CI (`.github/workflows/ci.yml`) на каждый push/PR проверяет fmt
      test bench, profiles, diagnostics.`
    - **Topics:** `rust`, `logitech-g27`, `racing-wheel`, `force-feedback`, `directinput`,
      `windows`, `hid`, `gaming`.
-   - **Releases → create a new release** не требуется: тег `v1.0.1` запустит workflow и
+   - **Releases → create a new release** не требуется: тег `v1.0.2` запустит workflow и
      создаст Release автоматически (подождите 1–3 минуты в Actions).
    - **Private vulnerability reporting** (Settings → Code security) — включите, чтобы
      работал канал из `SECURITY.md`.
@@ -101,9 +101,9 @@ CI (`.github/workflows/ci.yml`) на каждый push/PR проверяет fmt
 ## 6. Проверка релизного артефакта
 
 ```powershell
-Invoke-WebRequest https://github.com/Bondec71/g27hub/releases/download/v1.0.1/SHA256SUMS.txt -OutFile SHA256SUMS.txt
-Invoke-WebRequest https://github.com/Bondec71/g27hub/releases/download/v1.0.1/G27Hub-v1.0.1-win-x64.zip -OutFile G27Hub-v1.0.1-win-x64.zip
-Get-FileHash .\G27Hub-v1.0.1-win-x64.zip -Algorithm SHA256
+Invoke-WebRequest https://github.com/Bondec71/g27hub/releases/download/v1.0.2/SHA256SUMS.txt -OutFile SHA256SUMS.txt
+Invoke-WebRequest https://github.com/Bondec71/g27hub/releases/download/v1.0.2/G27Hub-v1.0.2-win-x64.zip -OutFile G27Hub-v1.0.2-win-x64.zip
+Get-FileHash .\G27Hub-v1.0.2-win-x64.zip -Algorithm SHA256
 ```
 
 Сверьте хеш с `SHA256SUMS.txt` и распакуйте архив в чистую папку. Убедитесь, что в архиве:

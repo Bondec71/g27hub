@@ -19,7 +19,7 @@ use windows_sys::Win32::System::Registry::{
 
 use crate::hid::{self, HidHandle};
 
-pub const APP_VERSION: &str = "1.0.1";
+pub const APP_VERSION: &str = "1.0.2";
 pub const CLSID_STR: &str = "{8ACC65FB-83D9-44C6-B251-44A0CA4E2609}";
 const OEM_FF_SUBKEY: &str =
     "System\\CurrentControlSet\\Control\\MediaProperties\\PrivateProperties\\Joystick\\OEM\\VID_046D&PID_C29B\\OEMForceFeedback";

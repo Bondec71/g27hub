@@ -1,6 +1,6 @@
 [package]
 name = "g27hub"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 description = "G27 Hub — flagship control center for the Logitech G27 racing wheel"
 

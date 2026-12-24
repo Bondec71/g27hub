@@ -793,7 +793,7 @@ function renderDiag() {
     detail = `FFB-драйвер и руль готовы. Замечаний: ${warn} — они не мешают настройкам, но заслуживают проверки.`;
   } else {
     headline = 'Система готова к игре';
-    detail = `G27 Hub ${st.app_version || '1.0.1'}: руль в Native-режиме, DirectInput FFB зарегистрирован. Запускайте игру и настраивайте силы в ней.`;
+    detail = `G27 Hub ${st.app_version || '1.0.2'}: руль в Native-режиме, DirectInput FFB зарегистрирован. Запускайте игру и настраивайте силы в ней.`;
   }
   setText('#diag-summary', headline);
   setText('#diag-summary-text', detail);
@@ -846,7 +846,7 @@ async function copyReport() {
   const rows = computeDiagRows().rows;
   const tel = S.tel;
   const lines = [
-    `G27 Hub v${S.state.app_version || '1.0.1'} — диагностический отчёт`,
+    `G27 Hub v${S.state.app_version || '1.0.2'} — диагностический отчёт`,
     `Дата: ${new Date().toLocaleString('ru-RU')}`,
     '',
     'КОМПОНЕНТЫ:',

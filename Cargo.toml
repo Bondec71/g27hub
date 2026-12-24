@@ -1,6 +1,6 @@
 [package]
 name = "g27hub"
-version = "1.0.2"
+version = "1.0.3"
 edition = "2021"
 description = "G27 Hub — flagship control center for the Logitech G27 racing wheel"
 
@@ -29,4 +29,5 @@ features = [
     "Win32_Devices_DeviceAndDriverInstallation",
     "Win32_UI_WindowsAndMessaging",
     "Win32_UI_Shell",
+    "Win32_Media_Multimedia",
 ]

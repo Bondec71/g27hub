@@ -5,6 +5,7 @@
 //!   * steering: 16-bit little-endian at bytes 4..5 (centre ≈ 32768 / 0x8000)
 //!   * gas / brake / clutch: bytes 6 / 7 / 8, inverted (0xFF = released, 0x00 = floored)
 //!   * 22 buttons start at bit 12 of the report; hat (D-pad) is byte 1 low nibble
+//!   * reverse gear is the separate HID button 23 (bit 80 of the payload, i.e. byte 11 bit 0)
 //!   * 7-byte commands go in an 8-byte output report with leading report id 0x00
 
 use std::ffi::c_void;
@@ -18,6 +19,9 @@ use windows_sys::Win32::Devices::HumanInterfaceDevice::{
 };
 use windows_sys::Win32::Foundation::{
     CloseHandle, GENERIC_READ, GENERIC_WRITE, HANDLE, INVALID_HANDLE_VALUE,
+};
+use windows_sys::Win32::Media::Multimedia::{
+    joyGetDevCapsW, joyGetNumDevs, joyGetPosEx, JOYCAPSW, JOYINFOEX,
 };
 use windows_sys::Win32::Storage::FileSystem::{
     CreateFileW, WriteFile, FILE_ATTRIBUTE_NORMAL, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING,
@@ -248,6 +252,58 @@ pub fn decode_native_report(buf: &[u8; 12]) -> RawTelemetry {
     }
 }
 
+/// Converts the raw HID button numbers (1..22) plus the separate reverse gear switch into
+/// the 23-button layout shown by the UI:
+///   * 1..18 — wheel buttons and gears 1..6, unchanged;
+///   * 19 — reverse gear (R), the 23rd HID button;
+///   * 20..23 — the four auxiliary HID buttons that occupy raw positions 19..22.
+pub fn display_buttons(raw: &[u8], reverse: bool) -> Vec<u8> {
+    let mut out: Vec<u8> = raw
+        .iter()
+        .map(|&n| if (19..=22).contains(&n) { n + 1 } else { n })
+        .collect();
+    if reverse {
+        out.push(19);
+    }
+    out.sort_unstable();
+    out.dedup();
+    out
+}
+
+/// Reads the G27 reverse-gear switch through the Windows joystick API.
+///
+/// The reverse state lives in a vendor-defined byte (byte 11, bit 0) which Windows'
+/// `HidD_GetInputReport` returns as zero; the streaming input report and the Windows
+/// joystick API do expose it. WinMM reports it as button 23 (bit 22 of `dwButtons`),
+/// and only while the gear lever is physically in the R gate. Returns `None` when no
+/// native-mode G27 is exposed to WinMM.
+pub fn joystick_reverse_pressed() -> Option<bool> {
+    unsafe {
+        let count = joyGetNumDevs();
+        for id in 0..count {
+            let mut caps: JOYCAPSW = std::mem::zeroed();
+            if joyGetDevCapsW(
+                id as usize,
+                &mut caps,
+                std::mem::size_of::<JOYCAPSW>() as u32,
+            ) != 0
+            {
+                continue;
+            }
+            if caps.wMid != VID_LOGITECH || caps.wPid != PID_NATIVE {
+                continue;
+            }
+            let mut info: JOYINFOEX = std::mem::zeroed();
+            info.dwSize = std::mem::size_of::<JOYINFOEX>() as u32;
+            info.dwFlags = 0xFF;
+            if joyGetPosEx(id, &mut info) == 0 {
+                return Some((info.dwButtons & (1u32 << 22)) != 0);
+            }
+        }
+        None
+    }
+}
+
 // ---------- G27 protocol commands (7-byte payloads) ----------
 
 pub const CMD_REVERT_ON_RESET: [u8; 7] = [0xF8, 0x0A, 0, 0, 0, 0, 0];
@@ -345,6 +401,25 @@ mod tests {
         assert_eq!(t2.brake, 49);
         assert_eq!(t2.gas, 0);
         assert_eq!(t2.clutch, 0);
+    }
+
+    #[test]
+    fn reverse_gear_maps_to_button_19_and_shifts_auxiliary_buttons() {
+        // Raw HID button 19 is the first auxiliary button (R4); the UI shows it as 20.
+        let mut aux = [0u8; 12];
+        aux[3] = 0x40; // raw button 19 = bit 24 + 6
+        let t = decode_native_report(&aux);
+        assert_eq!(t.buttons, vec![19]);
+        assert_eq!(display_buttons(&t.buttons, false), vec![20]);
+        assert_eq!(display_buttons(&t.buttons, true), vec![19, 20]);
+
+        // Reverse gear (HID button 23) lights UI cell 19 even with no other buttons pressed.
+        assert_eq!(display_buttons(&[], true), vec![19]);
+        assert!(display_buttons(&[], false).is_empty());
+
+        // With all raw buttons plus reverse, the 23-cell grid is complete and sorted.
+        let all: Vec<u8> = (1..=22).collect();
+        assert_eq!(display_buttons(&all, true), (1..=23).collect::<Vec<u8>>());
     }
 
     #[test]

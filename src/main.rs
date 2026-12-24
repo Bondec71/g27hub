@@ -438,6 +438,10 @@ fn start_telemetry(sh: Arc<Shared>) {
             let pid = dev.pid;
             if pid == hid::PID_NATIVE {
                 let raw = hid::decode_native_report(&buf);
+                // Reverse gear lives in a vendor-defined bit which HidD_GetInputReport
+                // returns as zero; WinMM exposes it as button 23 of the joystick.
+                let reverse = hid::joystick_reverse_pressed().unwrap_or(false);
+                let buttons = hid::display_buttons(&raw.buttons, reverse);
                 {
                     let mut t = sh.telemetry.lock().unwrap_or_else(|e| e.into_inner());
                     t.connected = true;
@@ -449,7 +453,7 @@ fn start_telemetry(sh: Arc<Shared>) {
                     t.gas = raw.gas;
                     t.brake = raw.brake;
                     t.clutch = raw.clutch;
-                    t.buttons = raw.buttons;
+                    t.buttons = buttons;
                     t.hat = raw.hat;
                 }
                 // Apply the saved hardware settings once for every new native attachment.

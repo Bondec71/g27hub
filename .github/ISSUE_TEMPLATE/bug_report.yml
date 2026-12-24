@@ -12,8 +12,8 @@ body:
     id: app-version
     attributes:
       label: Версия G27 Hub
-      description: Указана в футере слева или в диагностическом отчёте (например, 1.0.2).
-      placeholder: "1.0.2"
+      description: Указана в футере слева или в диагностическом отчёте (например, 1.0.3).
+      placeholder: "1.0.3"
     validations:
       required: true
   - type: input

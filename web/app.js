@@ -386,12 +386,16 @@ function createButtons() {
   const grid = $('#buttons-grid');
   if (!grid) return;
   grid.innerHTML = '';
-  for (let n = 1; n <= 22; n++) {
+  for (let n = 1; n <= 23; n++) {
     const b = document.createElement('span');
     b.className = 'btn-key';
     b.dataset.btn = String(n);
     b.textContent = String(n);
-    b.title = `Кнопка ${n}`;
+    if (n === 19) {
+      b.title = 'Кнопка 19 — задняя передача (R)';
+    } else {
+      b.title = `Кнопка ${n}`;
+    }
     grid.appendChild(b);
   }
 }
@@ -793,7 +797,7 @@ function renderDiag() {
     detail = `FFB-драйвер и руль готовы. Замечаний: ${warn} — они не мешают настройкам, но заслуживают проверки.`;
   } else {
     headline = 'Система готова к игре';
-    detail = `G27 Hub ${st.app_version || '1.0.2'}: руль в Native-режиме, DirectInput FFB зарегистрирован. Запускайте игру и настраивайте силы в ней.`;
+    detail = `G27 Hub ${st.app_version || '1.0.3'}: руль в Native-режиме, DirectInput FFB зарегистрирован. Запускайте игру и настраивайте силы в ней.`;
   }
   setText('#diag-summary', headline);
   setText('#diag-summary-text', detail);
@@ -846,7 +850,7 @@ async function copyReport() {
   const rows = computeDiagRows().rows;
   const tel = S.tel;
   const lines = [
-    `G27 Hub v${S.state.app_version || '1.0.2'} — диагностический отчёт`,
+    `G27 Hub v${S.state.app_version || '1.0.3'} — диагностический отчёт`,
     `Дата: ${new Date().toLocaleString('ru-RU')}`,
     '',
     'КОМПОНЕНТЫ:',
